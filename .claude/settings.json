@@ -1,0 +1,12 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "sk-sp-7898a7cc6fa044b8b8d84a6eb1ab71a8",
+    "API_TIMEOUT_MS": "3000000",
+    "ANTHROPIC_MODEL": "qwen3.5-plus",
+    "ANTHROPIC_SMALL_FAST_MODEL": "qwen3.5-plus",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.5-plus",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen3.5-plus",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.5-plus"
+  }
+}
