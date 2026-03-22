@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Papéis do sistema: ADMIN, SALES, SUPPLIES, FINANCIAL, PRODUCTION
+model Role {
+  id    String @id @default(uuid())
+  name  String @unique
+  users User[]
+
+  @@map("roles")
+}
+
+/// Usuários do sistema com autenticação JWT e vínculo a um Role
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  password     String   // Hash BCrypt
+  roleId       String   @map("role_id")
+  role         Role     @relation(fields: [roleId], references: [id])
+  refreshToken String?  @map("refresh_token")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+/// Tabela básica de Clientes para persistência inicial
+model Client {
+  id        String   @id @default(uuid())
+  name      String
+  document  String   @unique // CNPJ ou CPF
+  email     String?
+  phone     String?
+  address   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("clients")
+}
